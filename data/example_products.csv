@@ -1,0 +1,43 @@
+name,category,brand,calories,protein,carbohydrates,fat,fiber,sugar,sodium,description,price
+Chicken Breast (Raw),Meat & Poultry,Farmer Fresh,165,31,0,3.6,0,0,74,Raw boneless skinless chicken breast,12.99
+Ground Beef (Lean),Meat & Poultry,Farmer Fresh,217,23,0,13,0,0,75,Lean ground beef 93% lean,14.99
+Salmon Fillet,Meat & Poultry,Ocean Fresh,208,20,0,13,0,0,59,Atlantic salmon fillet with skin,18.99
+Broccoli (Fresh),Vegetables,Local Farm,34,2.8,7,0.4,2.4,1.4,64,Fresh green broccoli florets,3.99
+Carrots (Fresh),Vegetables,Local Farm,41,0.9,10,0.2,2.8,4.7,69,Whole fresh carrots,2.99
+Spinach (Fresh),Vegetables,Local Farm,23,2.9,3.6,0.4,2.2,0.4,79,Fresh baby spinach leaves,4.99
+Brown Rice,Grains,Nature's Best,112,3,24,0.9,2,0,5,Long grain brown rice,8.99
+Oats (Rolled),Grains,Nature's Best,389,17,66,7,11,0,2,Rolled oats breakfast cereal,9.99
+Whole Wheat Bread,Grains,Bakery Fresh,265,9,49,3,7,3,486,Organic whole wheat bread,4.99
+Eggs (Dozen),Proteins,Farm Direct,155,13,1.1,11,0,1.1,142,Large brown eggs,5.99
+Yogurt (Plain),Dairy,Creamery,59,10,3.3,0.4,0,3.3,86,Plain full-fat yogurt,3.99
+Cheddar Cheese,Dairy,Creamery,403,25,1.3,33,0,0.7,621,Aged sharp cheddar cheese,12.99
+Almonds (Raw),Nuts & Seeds,Natural Harvest,579,21,22,50,12.5,4.4,0,Raw whole almonds,15.99
+Peanut Butter,Nuts & Seeds,Natural Harvest,588,25,20,50,6,7,350,Natural peanut butter,8.99
+Chia Seeds,Nuts & Seeds,Natural Harvest,486,20,42,31,34.4,0,16,Raw black chia seeds,14.99
+Banana,Fruits,Tropical Farm,89,1.1,23,0.3,2.6,12,1,Fresh yellow banana,0.69
+Apple (Fuji),Fruits,Tropical Farm,52,0.26,14,0.17,2.4,10,1,Fresh Fuji apple,1.29
+Blueberries,Fruits,Farm Fresh,57,0.7,14,0.3,2.4,10,1,Fresh wild blueberries,6.99
+Olive Oil,Oils & Condiments,Mediterranean,884,0,0,100,0,0,2,Extra virgin olive oil,14.99
+Honey (Raw),Sweeteners,Bee Pure,304,0.3,82,0,0.2,82,4,Raw unpasteurized honey,12.99
+Garlic (Fresh),Produce,Local Farm,149,6.4,33,0.5,2.1,1,17,Fresh whole garlic bulbs,2.99
+Tomatoes (Fresh),Vegetables,Local Farm,18,0.9,3.9,0.2,1.2,2.6,5,Fresh ripe tomatoes,3.49
+Chicken Thighs (Skin),Meat & Poultry,Farmer Fresh,209,26,0,11,0,0,81,Boneless chicken thighs with skin,10.99
+Turkey Breast,Meat & Poultry,Farmer Fresh,135,30,0,0.7,0,0,54,Lean turkey breast fillet,11.99
+Sweet Potato,Vegetables,Local Farm,86,2,20,0.1,3,4.2,55,Fresh orange sweet potato,1.99
+Quinoa,Grains,Superfood Store,368,14,64,4,7,0,9,Organic white quinoa seeds,16.99
+Avocado,Fruits,Tropical Farm,160,2,9,15,7,0.66,7,Fresh hass avocado,3.99
+Lentils (Dry),Legumes,Superfood Store,353,25,60,1.5,11,2,2,Dry red lentils,6.99
+Black Beans (Dry),Legumes,Superfood Store,341,24,62,1.5,16,2,1,Dry black beans,5.99
+Coconut Oil,Oils & Condiments,Tropical Pure,892,0,0,100,0,0,0,Virgin coconut oil,11.99
+Greek Yogurt,Dairy,Creamery,59,10,3.3,0.4,0,3.3,86,Plain non-fat Greek yogurt,4.99
+Cottage Cheese,Dairy,Creamery,98,11,3.4,5.2,0,3.4,390,Full-fat cottage cheese,5.99
+Almonds (Blanched),Nuts & Seeds,Natural Harvest,579,21,22,50,12.5,4.4,0,Blanched almonds,17.99
+Walnuts (Raw),Nuts & Seeds,Natural Harvest,654,9,14,66,7,2,2,Raw English walnuts,19.99
+Flaxseed (Ground),Nuts & Seeds,Natural Harvest,534,18,29,42,27,1.5,30,Ground flaxseed,12.99
+Strawberries,Fruits,Farm Fresh,32,0.7,8,0.3,2,4.9,2,Fresh strawberries,5.99
+Watermelon,Fruits,Tropical Farm,30,0.6,8,0.1,0.4,6.2,28,Fresh seedless watermelon,4.99
+Mozzarella Cheese,Dairy,Creamery,280,28,3.1,17,0,0.7,526,Fresh mozzarella balls,8.99
+Milk (Whole),Dairy,Creamery,61,3.2,4.8,3.3,0,4.8,44,Whole pasteurized milk,3.49
+Butter,Dairy,Creamery,717,0.9,0.1,81,0,0,11,Unsalted butter stick,6.99
+Balsamic Vinegar,Oils & Condiments,Mediterranean,88,0.5,17,0,0,16,60,Traditional balsamic vinegar,8.99
+Sea Salt,Seasonings,Pure Crystal,0,0,0,0,0,0,38758,Fine sea salt,2.99
