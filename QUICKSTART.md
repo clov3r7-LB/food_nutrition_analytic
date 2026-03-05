@@ -1,6 +1,6 @@
 # Quick Start Guide 🚀
 
-Get up and running with Food Nutrition Analytics in 5 minutes!
+Get up and running with Food & Drinks Tabelle in 5 minutes!
 
 ## Step 1: Install Dependencies
 
@@ -131,7 +131,7 @@ pip install streamlit --upgrade
 
 ## Ready to Go!
 
-You now have a fully functional food nutrition analytics system. Start with the example data, explore the features, then customize it for your specific needs.
+You now have a fully functional Food & Drinks Tabelle system. Start with the example data, explore the features, then customize it for your specific needs.
 
 Happy analyzing! 🥗📊🎉
 

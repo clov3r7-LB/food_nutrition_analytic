@@ -1,4 +1,4 @@
-"""Streamlit UI for Food Nutrition Analytics."""
+"""Streamlit UI for Food & Drinks Tabelle."""
 
 import streamlit as st
 import pandas as pd
@@ -34,7 +34,7 @@ def load_products_dataframe():
 
 def display_main_page():
     """Display main analytics page."""
-    st.title("🥗 Food Nutrition Analytics")
+    st.title("🥗 Food & Drinks Tabelle")
     
     # Sidebar for navigation
     st.sidebar.header("Navigation")
@@ -259,7 +259,7 @@ def display_settings():
             session.close()
     
     st.subheader("About")
-    st.write("Food Nutrition Analytics Tool v1.0")
+    st.write("Food & Drinks Tabelle v1.0")
     st.write("A simple tool to scrape, store, and analyze food nutrition data.")
 
 

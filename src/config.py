@@ -1,4 +1,4 @@
-"""Configuration settings for the Food Nutrition Analytics tool."""
+"""Configuration settings for the Food & Drinks Tabelle tool."""
 
 import os
 from pathlib import Path
@@ -21,7 +21,7 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 
 # UI settings
 STREAMLIT_PAGE_CONFIG = {
-    "page_title": "Food Nutrition Analytics",
+    "page_title": "Food & Drinks Tabelle",
     "page_icon": "🥗",
     "layout": "wide",
     "initial_sidebar_state": "expanded"

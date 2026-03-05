@@ -1,4 +1,4 @@
-"""Data models for Food Nutrition Analytics."""
+"""Data models for Food & Drinks Tabelle."""
 
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, Float, DateTime, Text, Boolean

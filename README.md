@@ -1,4 +1,4 @@
-# Food Nutrition Analytics 🥗
+# Food & Drinks Tabelle 🥗🍹
 
 A Python tool to scrape, store, and analyze food nutrition data from wholesale suppliers. Filter and sort food items by nutritional properties (protein, carbs, calories, etc.) with both CLI and web UI interfaces.
 

@@ -1,4 +1,4 @@
-"""Database management for Food Nutrition Analytics."""
+"""Database management for Food & Drinks Tabelle."""
 
 from sqlalchemy import create_engine, func
 from sqlalchemy.orm import sessionmaker, Session

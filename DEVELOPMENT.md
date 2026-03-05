@@ -1,6 +1,6 @@
 # Development Guide
 
-This guide helps you extend and customize the Food Nutrition Analytics tool.
+This guide helps you extend and customize the Food & Drinks Tabelle tool.
 
 ## Architecture Overview
 

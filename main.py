@@ -1,4 +1,4 @@
-"""Main entry point for Food Nutrition Analytics tool."""
+"""Main entry point for Food & Drinks Tabelle tool."""
 
 import argparse
 import logging
@@ -209,7 +209,7 @@ def ui_command():
 def main():
     """Main CLI entry point."""
     parser = argparse.ArgumentParser(
-        description="Food Nutrition Analytics Tool",
+        description="Food & Drinks Tabelle Tool",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

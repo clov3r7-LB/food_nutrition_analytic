@@ -264,24 +264,70 @@ class MigrosScraper(FoodScraper):
     def scrape_product(self, product_url: str) -> Optional[Dict]:
         """Scrape a single product's details including nutrition info."""
         try:
-            soup = self.fetch_page(product_url)
-            if not soup:
-                return None
+            # Use Selenium to load the product page (JavaScript-rendered content)
+            self.driver.get(product_url)
+            time.sleep(2)  # Wait for JS to render
+            
+            soup = BeautifulSoup(self.driver.page_source, "html.parser")
+            
+            # DEBUG: Save first product's HTML for inspection
+            import os
+            debug_file = "debug_product_page.html"
+            if not os.path.exists(debug_file):
+                with open(debug_file, "w", encoding="utf-8") as f:
+                    f.write(soup.prettify()[:50000])  # Save first 50KB
+                logger.info(f"DEBUG: Saved sample page to {debug_file}")
 
-            name_elem = soup.find("h1")
-            name = name_elem.get_text(strip=True) if name_elem else None
+            # Try multiple selectors for the product name
+            name = None
+            selectors_to_try = [
+                ("h1", {}),
+                ("h2", {}),
+                ("span", {"data-product-title": True}),
+                ("div", {"class": lambda x: x and "product-title" in x.lower()}),
+                ("span", {"class": lambda x: x and "title" in x.lower()}),
+            ]
+            
+            for tag, attrs in selectors_to_try:
+                if tag == "span" and "data-product-title" in str(attrs):
+                    elem = soup.find("span", attrs={"data-product-title": True})
+                elif tag == "div":
+                    elem = soup.find("div", attrs=attrs)
+                elif tag == "span":
+                    elem = soup.find("span", attrs=attrs)
+                else:
+                    elem = soup.find(tag)
+                
+                if elem:
+                    name = elem.get_text(strip=True)
+                    if name and len(name) > 3:
+                        logger.debug(f"Found product name: {name}")
+                        break
 
+            # Fallback: get title from text content
             if not name:
+                title_elem = soup.find("title")
+                if title_elem:
+                    name = title_elem.get_text(strip=True).split("|")[0].strip()
+                    logger.debug(f"Using page title: {name}")
+
+            if not name or len(name) < 3:
+                logger.debug(f"No valid product name found in {product_url}")
                 return None
 
+            # Extract price
             price = None
             price_elem = soup.find("span", class_=lambda x: x and "price" in x.lower())
             if price_elem:
                 try:
-                    price_text = price_elem.get_text(strip=True).replace("CHF", "").strip()
-                    price = float(price_text)
-                except (ValueError, AttributeError):
-                    pass
+                    price_text = price_elem.get_text(strip=True).replace("CHF", "").replace("Fr.", "").strip()
+                    # Extract first number
+                    import re
+                    match = re.search(r"\d+([.,]\d+)?", price_text)
+                    if match:
+                        price = float(match.group().replace(",", "."))
+                except (ValueError, AttributeError, Exception) as e:
+                    logger.debug(f"Price extraction failed: {e}")
 
             brand = None
             description = None
@@ -300,10 +346,11 @@ class MigrosScraper(FoodScraper):
 
             product_data.update(nutrition)
 
+            logger.debug(f"Successfully parsed: {name[:50]}")
             return product_data
 
         except Exception as e:
-            logger.error(f"Error scraping product {product_url}: {e}")
+            logger.debug(f"Error scraping {product_url}: {e}")
             return None
 
     def _extract_nutrition_info(self, soup: BeautifulSoup) -> Dict:
