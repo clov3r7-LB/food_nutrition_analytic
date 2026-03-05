@@ -2,9 +2,12 @@
 
 import argparse
 import logging
-from src.database import db_manager
-from src.scraper import CustomCSVImporter, ExampleFoodScraper
 import sys
+import time
+
+from src.database import db_manager
+from src.scraper import CustomCSVImporter, ExampleFoodScraper, MigrosScraper
+from src.config import MIGROS_CONFIG
 
 logging.basicConfig(
     level=logging.INFO,
@@ -109,6 +112,91 @@ def search_command(search_term: str):
         session.close()
 
 
+def scrape_migros_categories_command():
+    """List all available Migros categories."""
+    logger.info("Fetching Migros categories...")
+    scraper = MigrosScraper()
+    
+    categories = scraper.get_categories()
+    
+    if not categories:
+        logger.warning("No categories found")
+        return
+    
+    print("\n" + "="*80)
+    print("AVAILABLE MIGROS CATEGORIES")
+    print("="*80)
+    
+    for i, cat in enumerate(categories, 1):
+        print(f"{i:3d}. {cat['name']:<50} {cat['url']}")
+    
+    print(f"\nTotal: {len(categories)} categories")
+    print("="*80 + "\n")
+
+
+def scrape_migros_category_command(category_url: str, max_products: int = 50):
+    """Scrape products from a specific Migros category."""
+    logger.info(f"Scraping Migros category: {category_url}")
+    logger.info(f"Max products: {max_products}")
+    
+    scraper = MigrosScraper()
+    products_data = scraper.scrape_category(category_url, max_products=max_products)
+    
+    if not products_data:
+        logger.warning("No products scraped")
+        return
+    
+    # Import into database
+    logger.info(f"Importing {len(products_data)} products into database...")
+    count = db_manager.add_products_bulk(products_data)
+    
+    print("\n" + "="*80)
+    print(f"SCRAPING COMPLETE")
+    print("="*80)
+    print(f"Products scraped: {len(products_data)}")
+    print(f"Products added to DB: {count}")
+    
+    if products_data:
+        print("\nSample products:")
+        for product in products_data[:5]:
+            print(f"  • {product.get('name', 'Unknown')}")
+            if product.get('calories'):
+                print(f"    Calories: {product['calories']}")
+            if product.get('protein'):
+                print(f"    Protein: {product['protein']}g")
+    
+    print("="*80 + "\n")
+
+
+def scrape_migros_default_command():
+    """Scrape all default Migros categories."""
+    logger.info("Starting full Migros scrape of default categories...")
+    
+    categories = MIGROS_CONFIG.get('product_categories', [])
+    max_products = MIGROS_CONFIG.get('max_products_per_category', 50)
+    
+    total_imported = 0
+    
+    for i, category_url in enumerate(categories, 1):
+        print(f"\n[{i}/{len(categories)}] Scraping: {category_url}")
+        
+        scraper = MigrosScraper()
+        products_data = scraper.scrape_category(category_url, max_products=max_products)
+        
+        if products_data:
+            count = db_manager.add_products_bulk(products_data)
+            total_imported += count
+            logger.info(f"Added {count} products from this category")
+        
+        time.sleep(2)  # Respectful delay between categories
+    
+    print("\n" + "="*80)
+    print("FULL SCRAPE COMPLETE")
+    print("="*80)
+    print(f"Total products imported: {total_imported}")
+    print("="*80 + "\n")
+
+
 def ui_command():
     """Launch the Streamlit UI."""
     import subprocess
@@ -125,12 +213,16 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python main.py init                    # Initialize database
-  python main.py import-csv data.csv     # Import products from CSV
-  python main.py list                    # List all products
-  python main.py stats                   # Show statistics
-  python main.py search "chicken"        # Search for products
-  python main.py ui                      # Launch web UI
+  python main.py init                              # Initialize database
+  python main.py import-csv data.csv              # Import products from CSV
+  python main.py list                             # List all products
+  python main.py stats                            # Show statistics
+  python main.py search "chicken"                 # Search for products
+  python main.py scrape categories                # List Migros categories
+  python main.py scrape category <URL>            # Scrape a category
+  python main.py scrape category <URL> -n 100     # Scrape up to 100 products
+  python main.py scrape all                       # Scrape all default categories
+  python main.py ui                               # Launch web UI
         """
     )
     
@@ -153,6 +245,18 @@ Examples:
     search_parser = subparsers.add_parser('search', help='Search for products')
     search_parser.add_argument('query', help='Search query')
     
+    # Scraping commands
+    scrape_parser = subparsers.add_parser('scrape', help='Web scraping commands')
+    scrape_subparsers = scrape_parser.add_subparsers(dest='scrape_cmd', help='Scrape operations')
+    
+    scrape_subparsers.add_parser('categories', help='List all Migros categories')
+    
+    scrape_cat_parser = scrape_subparsers.add_parser('category', help='Scrape a specific category')
+    scrape_cat_parser.add_argument('url', help='Category URL')
+    scrape_cat_parser.add_argument('-n', '--max', type=int, default=50, help='Max products to scrape')
+    
+    scrape_subparsers.add_parser('all', help='Scrape all default categories')
+    
     # UI
     subparsers.add_parser('ui', help='Launch web UI (Streamlit)')
     
@@ -172,6 +276,15 @@ Examples:
         stats_command()
     elif args.command == 'search':
         search_command(args.query)
+    elif args.command == 'scrape':
+        if args.scrape_cmd == 'categories':
+            scrape_migros_categories_command()
+        elif args.scrape_cmd == 'category':
+            scrape_migros_category_command(args.url, args.max)
+        elif args.scrape_cmd == 'all':
+            scrape_migros_default_command()
+        else:
+            scrape_parser.print_help()
     elif args.command == 'ui':
         ui_command()
 

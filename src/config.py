@@ -17,7 +17,7 @@ DATA_DIR.mkdir(exist_ok=True)
 # Scraping settings
 SCRAPER_TIMEOUT = 10  # seconds
 SCRAPER_RETRIES = 3
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 # UI settings
 STREAMLIT_PAGE_CONFIG = {
@@ -37,3 +37,19 @@ NUTRITION_COLUMNS = [
     "sugar",
     "sodium"
 ]
+
+# Migros scraper settings
+MIGROS_CONFIG = {
+    "base_url": "https://www.migros.ch/de",
+    "categories_url": "https://www.migros.ch/de/category/home",
+    "product_categories": [
+        "https://www.migros.ch/de/category/fruchte-gemuse",  # Fruits & Vegetables
+        "https://www.migros.ch/de/category/fleisch-fisch",  # Meat & Fish
+        "https://www.migros.ch/de/category/milchprodukte-eier-frische-ferti",  # Dairy
+        "https://www.migros.ch/de/category/brot-backwaren-fruhstuck",  # Bread
+        "https://www.migros.ch/de/category/pasta-wurzmittel-konserven",  # Pasta & more
+        "https://www.migros.ch/de/category/snacks-sussigkeiten",  # Snacks
+    ],
+    "max_products_per_category": 50,
+    "request_delay": 0.5,  # Seconds between requests
+}
